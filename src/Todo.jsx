@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import "./style/Todo.css"
 
 const data = [
@@ -7,6 +7,14 @@ const data = [
 ];
 
 const Todo = () => {
+  
+  const [removeTask, setRemoveTask] = useState("")
+
+  const deleteTask = (task)=>{
+    data.splice(data.indexOf(task.id), 1)
+      setRemoveTask(!removeTask)
+  }
+
   return (
     <table className="simple-table">
       <thead>
@@ -14,6 +22,7 @@ const Todo = () => {
           <th>ID</th>
           <th>Text</th>
           <th>View</th>
+          <th>Delete</th>
         </tr>
       </thead>
       <tbody>
@@ -22,7 +31,11 @@ const Todo = () => {
             <td>{item.id}</td>
             <td>{item.text}</td>
             <td>
-                <button onClick={()=>alert(`${item.text}`)}>view</button>
+                <button onClick={()=>alert(item.text)}>view</button>
+            </td>
+            <td>
+              <button onClick={()=>deleteTask(item.id)}>
+                delete</button>
             </td>
           </tr>
         ))}

@@ -25,3 +25,6 @@ body{
 .simple-table tbody tr:hover {
   background-color: #ddd;
 }
+button{
+  cursor: pointer;
+}
